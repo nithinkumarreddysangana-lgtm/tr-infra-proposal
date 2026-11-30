@@ -497,7 +497,7 @@ dialog::backdrop{background:rgba(5,7,10,.78);backdrop-filter:blur(6px)}
       </div>
       <form class="c-form" id="cForm">
         <div><label for="fn">Your Name *</label><input id="fn" name="name" required placeholder="Full name"></div>
-        <div><label for="fp">Phone *</label><input id="fp" name="phone" required placeholder="+91 ..."></div>
+        <div><label for="fp">Phone *</label><input id="fp" name="phone" type="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" required placeholder="10-digit mobile number"></div>
         <div><label for="fc">Company</label><input id="fc" name="company" placeholder="Organization"></div>
         <div><label for="fs">Vertical</label>
           <select id="fs" name="service">
@@ -763,12 +763,39 @@ dialog::backdrop{background:rgba(5,7,10,.78);backdrop-filter:blur(6px)}
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3600);
   }
-  $('#cForm').addEventListener('submit', e => {
+  const v3Phone = $('#fp');
+  v3Phone.addEventListener('input', () => { v3Phone.value = v3Phone.value.replace(/\D/g, '').slice(0, 10); });
+  $('#cForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target));
-    const body = `Name: ${d.name}\nPhone: ${d.phone}\nCompany: ${d.company}\nVertical: ${d.service}\n\n${d.msg}`;
-    location.href = `mailto:trinfra99@gmail.com?subject=${encodeURIComponent('TR Infra Project Enquiry: ' + d.service)}&body=${encodeURIComponent(body)}`;
-    showToast('Opening email client with your enquiry details.');
+    const f = e.target;
+    const d = Object.fromEntries(new FormData(f));
+    const name = d.name.trim(), phone = d.phone.trim(), msg = (d.msg || '').trim();
+    if (name.length < 2) { showToast('Please enter your full name (at least 2 characters).'); return; }
+    if (!/^\d{10}$/.test(phone)) { showToast('Please enter a valid 10-digit phone number.'); return; }
+    if (msg.length < 10) { showToast('Please enter brief project details (at least 10 characters).'); return; }
+    showToast('Sending enquiry...');
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: 'fc2eed2e-f166-4cd0-864c-7020e9b14eed',
+          subject: 'TR Infra Project Enquiry: ' + (d.service || 'General'),
+          from_name: name,
+          name,
+          company: d.company || '-',
+          phone,
+          service: d.service,
+          message: msg
+        })
+      });
+      const res = await r.json();
+      if (!r.ok || !res.success) throw 0;
+      f.reset();
+      showToast('Thank you! Enquiry sent directly to Gmail.');
+    } catch (_) {
+      showToast('Could not send. Please call +91 99633 44669.');
+    }
   });
 
   // Load-tolerant anime.js enhancements (runs if CDN loaded, otherwise gracefully skipped)

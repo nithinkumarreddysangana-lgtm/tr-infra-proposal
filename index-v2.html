@@ -573,7 +573,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
     <form id="form" novalidate>
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Company<input name="company" autocomplete="organization"></label>
-      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Phone<input name="phone" type="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number" required autocomplete="tel"></label>
       <label>Email<input name="email" type="email" autocomplete="email"></label>
       <label class="full">What do you need?
         <select name="service">
@@ -664,11 +664,18 @@ renderClients('done');
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderClients(b.dataset.t)}));
 
 /* contact form */
-const FORM_ENDPOINT=''; // optional: set to a Formspree / Web3Forms / own API URL to send without opening an email app
+const FORM_ENDPOINT='https://api.web3forms.com/submit';
+const WEB3FORMS_KEY='fc2eed2e-f166-4cd0-864c-7020e9b14eed';
+const phoneEl=$('#form [name="phone"]');
+phoneEl.addEventListener('input',()=>{phoneEl.value=phoneEl.value.replace(/\D/g,'').slice(0,10)});
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),m=$('#fmsg');
-  if(!d.name.trim()||!d.phone.trim()){m.style.color='#b53a10';m.textContent='Please add your name and phone number.';return}
-  if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;m.style.color='';m.textContent='Thank you. We will be in touch shortly.';f.reset();return}catch(_){m.style.color='#b53a10';m.textContent='Could not send. Please email trinfra99@gmail.com or call +91 99633 44669.';return}}
+  const name=d.name.trim(),phone=d.phone.trim(),email=(d.email||'').trim(),msg=(d.msg||'').trim();
+  if(name.length<2){m.style.color='#b53a10';m.textContent='Please enter your full name (at least 2 characters).';return}
+  if(!/^\d{10}$/.test(phone)){m.style.color='#b53a10';m.textContent='Please enter a valid 10-digit phone number.';return}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.style.color='#b53a10';m.textContent='Please enter a valid email address.';return}
+  if(msg.length<10){m.style.color='#b53a10';m.textContent='Please enter brief project details (at least 10 characters).';return}
+  if(FORM_ENDPOINT){try{m.style.color='';m.textContent='Sending enquiry...';const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'TR Infra Enquiry: '+(d.service||'General'),from_name:name,name,company:d.company||'-',phone,visitor_email:email||'Not provided',service:d.service,message:msg})});const res=await r.json();if(!r.ok||!res.success)throw 0;m.style.color='';m.textContent='Thank you. Your enquiry has been sent.';f.reset();return}catch(_){m.style.color='#b53a10';m.textContent='Could not send. Please email trinfra99@gmail.com or call +91 99633 44669.';return}}
   const body=['Name: '+d.name,'Company: '+d.company,'Phone: '+d.phone,'Email: '+d.email,'Service: '+d.service,'','Details:',d.msg].join('\n');
   location.href='mailto:trinfra99@gmail.com?subject='+encodeURIComponent('Project enquiry: '+d.service)+'&body='+encodeURIComponent(body);
   m.style.color='';m.textContent='Opening your email app with the details filled in.';
