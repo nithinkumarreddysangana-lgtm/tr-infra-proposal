@@ -112,16 +112,15 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.2}
 .chain-sec{background:var(--mist)}
 .chain-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
 .chain{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:44px}
-.chain::before{content:"";position:absolute;left:8.33%;right:8.33%;top:36px;height:3px;background:var(--line);border-radius:3px}
-.chain .fill{position:absolute;left:8.33%;right:8.33%;top:36px;height:3px;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 2.4s cubic-bezier(.4,.1,.2,1)}
+.chain::before{content:"";position:absolute;left:8.33%;right:8.33%;top:36px;height:3px;background:var(--line);border-radius:3px;pointer-events:none}
+.chain .fill{position:absolute;left:8.33%;right:8.33%;top:36px;height:3px;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 2.4s cubic-bezier(.4,.1,.2,1);pointer-events:none}
 .chain.go .fill{transform:scaleX(1)}
-.node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 6px}
-.node .ic{width:74px;height:74px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;color:var(--ink2);transition:.35s;position:relative;z-index:1}
+.node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 6px;cursor:pointer}
+.node .ic{width:74px;height:74px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;color:var(--ink2);transition:transform .2s,background .2s,border-color .2s,color .2s,box-shadow .2s;position:relative;z-index:1}
 .node svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .node strong{font-family:var(--display);font-stretch:106%;font-weight:700;font-size:1.02rem;line-height:1.15}
 .node small{color:var(--ink2);font-size:.85rem;line-height:1.35;max-width:16ch}
 .node.mine .ic{border-color:var(--orange);color:var(--orange)}
-.chain.go .node .ic{transition-delay:calc(var(--i)*.4s)}
 .node[aria-pressed=true] .ic{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.1);box-shadow:0 14px 30px -10px rgba(240,90,40,.6)}
 .node:hover .ic{transform:scale(1.07)}
 .node.ext{cursor:pointer}
@@ -620,9 +619,9 @@ const CH=[
  {t:'Distribution',tag:'Electrical',img:'distribution-road.jpg',p:'Poles, conductors and transformers take power to villages, farms and industry. We are a Special Class contractor for APSPDCL in Andhra Pradesh.',l:['Distribution lines','APSPDCL Special Class contractor']},
  {t:'Consumers',tag:'The reason we build',img:'pole-line.jpg',p:'Everything upstream exists for this: a reliable supply to homes, farms and factories. We build the line that gets it there.',l:[]}
 ];
-const nodes=$$('.node'),pimg=$('#pimg'),ptag=$('#ptag'),pt=$('#ptitle'),ptx=$('#ptext'),pl=$('#plist');
+const nodes=$$('.node'),pimg=$('#pimg'),ptag=$('#ptag'),pt=$('#ptitle'),ptx=$('#ptext'),pl=$('#plist');let imgTimer;
 function show(k){const c=CH[k];nodes.forEach((n,i)=>n.setAttribute('aria-pressed',i==k));
-  pimg.style.opacity=0;setTimeout(()=>{pimg.src='images/'+c.img;pimg.alt=c.t;pimg.style.opacity=1},160);
+  clearTimeout(imgTimer);pimg.style.opacity=0;imgTimer=setTimeout(()=>{pimg.src='images/'+c.img;pimg.alt=c.t;pimg.style.opacity=1},120);
   ptag.textContent=c.tag;pt.textContent=c.t;ptx.textContent=c.p;pl.innerHTML=c.l.map(x=>'<li>'+x+'</li>').join('');pl.style.display=c.l.length?'grid':'none'}
 nodes.forEach(n=>n.addEventListener('click',()=>show(+n.dataset.k)));show(0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#chain').classList.add('go');o.disconnect()}},{threshold:.4}).observe($('#chain'));
