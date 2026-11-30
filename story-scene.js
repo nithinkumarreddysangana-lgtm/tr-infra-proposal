@@ -350,6 +350,48 @@
   sunHalo.renderOrder = -2;
   scene.add(sunHalo);
 
+  // Realistic Full Moon + soft silver halo for dusk/night
+  const moonTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(128, 128, 92, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    const g = ctx.createRadialGradient(112, 108, 14, 128, 128, 96);
+    g.addColorStop(0, '#fffef7');
+    g.addColorStop(0.68, '#e8eef8');
+    g.addColorStop(1, '#9fb0c9');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    // Subtle lunar mare & craters
+    [[96, 98, 22], [156, 86, 18], [152, 148, 26], [106, 162, 15], [134, 62, 12]].forEach(([mx, my, mr]) => {
+      ctx.fillStyle = 'rgba(110,126,150,0.22)';
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+    const tex = new CanvasTexture(c);
+    tex.colorSpace = SRGBColorSpace;
+    return tex;
+  })();
+
+  const moonHalo = new Sprite(new SpriteMaterial({
+    map: makeRadialTex([[0, 'rgba(210,228,255,0.45)'], [0.45, 'rgba(160,190,245,0.12)'], [1, 'rgba(120,160,230,0)']]),
+    transparent: true, blending: AdditiveBlending, depthWrite: false, fog: false, opacity: 0
+  }));
+  moonHalo.scale.set(220, 220, 1);
+  moonHalo.renderOrder = -2;
+  scene.add(moonHalo);
+
+  const moonSprite = new Sprite(new SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, fog: false, opacity: 0 }));
+  moonSprite.scale.set(76, 76, 1);
+  moonSprite.renderOrder = -1;
+  scene.add(moonSprite);
+
   const starGeo = new BufferGeometry();
   const starPts = [];
   for (let i = 0; i < 650; i++) {
@@ -1160,6 +1202,16 @@
     sunHalo.material.opacity = sunVis * 0.78;
     stars.position.copy(camPos);
     stars.material.opacity = smoothstep(0.88, 1.0, atmoU) * 0.9;
+
+    const moonVis = smoothstep(0.76, 0.95, atmoU);
+    moonSprite.visible = moonHalo.visible = moonVis > 0.01;
+    if (moonSprite.visible) {
+      const mPos = v3(camPos.x - 140, 195, camPos.z - 820);
+      moonSprite.position.copy(mPos);
+      moonHalo.position.copy(mPos);
+      moonSprite.material.opacity = moonVis;
+      moonHalo.material.opacity = moonVis * 0.7;
+    }
 
     clouds.forEach(cl => {
       cl.material.color.copy(cHor).lerp(new Color(0xffffff), 0.55);
