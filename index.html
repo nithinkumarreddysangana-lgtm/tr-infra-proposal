@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TR Infra — Website Remodelling Proposals (V1 · V2 · V3)</title>
+<meta name="description" content="Interactive website remodelling proposals for M/s TR Infra — V1 Classic Corporate, V2 3D Scrollytelling Grid, and V3 Architectural 3D Command.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090e14;--card:#111924;--border:rgba(255,255,255,.12);
+  --ink:#f6f8fb;--muted:#9fb0c6;--orange:#f05a28;--gold:#f5c400;--green:#16a34a;
+  --display:'Archivo',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:radial-gradient(ellipse 70% 50% at 80% 10%,rgba(240,90,40,.14),transparent 65%),var(--bg);color:var(--ink);min-height:100vh;padding:clamp(28px,5vw,64px) clamp(18px,4vw,48px);line-height:1.55}
+.wrap{max-width:1200px;margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:40px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:44px}
+.brand strong{font-family:var(--display);font-size:1.2rem;display:block;line-height:1.1}
+.brand span{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+.badge{font-family:var(--mono);font-size:.72rem;padding:7px 13px;border-radius:999px;background:rgba(22,163,74,.16);border:1px solid rgba(22,163,74,.35);color:#4ade80}
+.hero h1{font-family:var(--display);font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.05;max-width:20ch}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);max-width:58ch;margin-top:14px;font-size:1.02rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--orange)}
+.thumb{position:relative;height:200px;overflow:hidden;background:#0a2617}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .thumb img{transform:scale(1.05)}
+.tag{position:absolute;left:14px;top:14px;font-family:var(--mono);font-size:.68rem;padding:5px 10px;border-radius:999px;background:rgba(9,14,20,.85);border:1px solid var(--border);color:var(--gold)}
+.body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{font-family:var(--display);font-size:1.38rem}
+.body p{font-size:.9rem;color:var(--muted)}
+.body ul{list-style:none;display:grid;gap:6px;margin-top:6px;font-size:.84rem;color:rgba(255,255,255,.85)}
+.body li::before{content:"→ ";color:var(--orange);font-weight:700}
+.foot{padding:0 22px 22px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:12px 18px;border-radius:10px;background:var(--orange);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#df4d1b}
+.note{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--muted)}
+@media (max-width:960px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="images/logo-white.png" alt="TR Infra">
+      <div><strong>TR INFRA</strong><span>WEBSITE REMODELLING PROPOSAL</span></div>
+    </div>
+    <span class="badge">3 LIVE PROTOTYPES READY</span>
+  </header>
+
+  <section class="hero">
+    <h1>Three tailored digital experiences for <span>TR Infra</span>.</h1>
+    <p>Select any prototype below to preview the live interactive build — showcasing TR Infra’s electrical &amp; civil capabilities, APSPDCL Special Class credentials, ISO 14001 &amp; 45001 certifications, and project portfolio.</p>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="thumb">
+        <img src="images/tower-road.jpg" alt="V1 Classic Corporate">
+        <span class="tag">PROPOSAL 01 // V1</span>
+      </div>
+      <div class="body">
+        <h2>Classic Corporate &amp; Power Chain</h2>
+        <p>Clean, high-trust corporate architecture with an interactive 6-step power delivery diagram, photo gallery, and direct enquiry flow.</p>
+        <ul>
+          <li>Fastest load &amp; zero WebGL dependency</li>
+          <li>Interactive 6-stage power chain panel</li>
+          <li>Completed &amp; Ongoing client tabs</li>
+        </ul>
+      </div>
+      <div class="foot"><a class="btn" href="index-v1.html">Open V1 Prototype ↗</a></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="images/hero-turbines.jpg" alt="V2 3D Scrollytelling">
+        <span class="tag">PROPOSAL 02 // V2</span>
+      </div>
+      <div class="body">
+        <h2>3D Scrollytelling Grid Journey</h2>
+        <p>Immersive 3D Three.js fly-through from wind turbines &amp; unit transformers through USS substations and 220 kV towers to all village homes.</p>
+        <ul>
+          <li>Realistic 3D PBR lighting &amp; shadows</li>
+          <li>Interactive Explore 3D orbit &amp; hotspots</li>
+          <li>Day / Sunset / Night &amp; Peak Load modes</li>
+        </ul>
+      </div>
+      <div class="foot"><a class="btn" href="index-v2.html">Open V2 Prototype ↗</a></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="images/substation-main.jpg" alt="V3 Architectural 3D">
+        <span class="tag">PROPOSAL 03 // V3</span>
+      </div>
+      <div class="body">
+        <h2>Architectural &amp; 3D Grid Command</h2>
+        <p>Editorial studio aesthetic with kinetic SVG schematics, interactive 3D diorama tabs, Command Palette (Ctrl+K), and ISO certificate inspector.</p>
+        <ul>
+          <li>Interactive 6-stage 3D grid diorama</li>
+          <li>Command Palette &amp; ISO modal inspector</li>
+          <li>Load-tolerant &amp; mobile responsive</li>
+        </ul>
+      </div>
+      <div class="foot"><a class="btn" href="index-v3.html">Open V3 Prototype ↗</a></div>
+    </article>
+  </section>
+
+  <footer class="note">
+    <span>Prepared for M/s TR Infra · Ananthapuramu, Andhra Pradesh</span>
+    <span>V1 · V2 · V3 Live Showcase</span>
+  </footer>
+</div>
+</body>
+</html>

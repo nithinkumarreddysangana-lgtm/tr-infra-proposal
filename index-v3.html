@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TR Infra — V3 Architectural &amp; 3D Grid Proposal | Power &amp; Civil Infrastructure</title>
+<meta name="description" content="M/s TR Infra — Electrical & Civil Infrastructure Contractors in Ananthapuramu, Andhra Pradesh. Power transmission, distribution, substations, wind HT lines, USS yards & turbine foundations. ISO 14001:2015 & ISO 45001:2018 certified.">
+<meta name="theme-color" content="#090b0e">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090b0e;--bg2:#11141a;--card:#151922;--stone:#f4f3ef;--stone2:#e7e5de;
+  --ink:#f6f7f9;--ink-muted:#9aa3b2;--ink-dark:#11141a;--ink-dark2:#4e5664;
+  --line-dark:rgba(255,255,255,.11);--line-light:rgba(17,20,26,.12);
+  --orange:#f05a28;--orange-glow:rgba(240,90,40,.28);--emerald:#16a34a;--gold:#f5c400;
+  --radius:14px;--max:1280px;--gut:clamp(18px,4vw,48px);
+  --display:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wrap{width:min(100% - 2*var(--gut),var(--max));margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Scroll progress */
+#scrollBar{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--gold));transform-origin:0 50%;transform:scaleX(0);z-index:80}
+
+/* Top Navbar (shadcn + kin.studio style) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(9,11,14,.76);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark);transition:background .3s}
+.nav .row{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:36px;width:auto}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand-txt strong{font-family:var(--display);font-size:1.05rem;letter-spacing:-.01em}
+.brand-txt span{font-family:var(--mono);font-size:.66rem;color:var(--ink-muted)}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--ink-muted);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.cmd-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-dark);background:rgba(255,255,255,.04);font-size:.8rem;color:var(--ink-muted);transition:border-color .2s,color .2s}
+.cmd-btn:hover{border-color:rgba(255,255,255,.28);color:var(--ink)}
+.cmd-btn kbd{font-family:var(--mono);font-size:.7rem;padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.9rem;transition:transform .18s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 24px -8px var(--orange-glow)}
+.btn-primary:hover{background:#df4d1c;transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--line-dark);background:rgba(255,255,255,.04);color:var(--ink)}
+.btn-outline:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
+.btn-dark{background:var(--ink-dark);color:#fff}
+.btn-dark:hover{background:#232833}
+.menu-btn{display:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line-dark);align-items:center;justify-content:center}
+
+/* Hero + Live 3D Grid Command */
+.hero{position:relative;padding-top:104px;padding-bottom:64px;border-bottom:1px solid var(--line-dark);background:radial-gradient(ellipse 80% 60% at 75% 20%,rgba(240,90,40,.13),transparent 65%),radial-gradient(ellipse 60% 50% at 20% 80%,rgba(22,163,74,.1),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,52px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-dark);background:rgba(255,255,255,.04);font-family:var(--mono);font-size:.73rem;color:var(--ink-muted);margin-bottom:20px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(22,163,74,.22)}
+.hero h1{font-family:var(--display);font-size:clamp(2.4rem,4.9vw,4.35rem);line-height:1.02;letter-spacing:-.025em;font-weight:700}
+.hero h1 .accent{color:var(--orange)}
+.hero-sub{margin-top:20px;font-size:clamp(1rem,1.25vw,1.14rem);color:var(--ink-muted);max-width:54ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:12px;overflow:hidden;margin-top:36px}
+.kpi{background:var(--bg2);padding:16px 18px}
+.kpi b{display:block;font-family:var(--display);font-size:1.55rem;color:var(--ink)}
+.kpi span{display:block;font-size:.78rem;color:var(--ink-muted);margin-top:2px}
+
+/* SVG Blueprint card on Hero right */
+.bp-card{position:relative;border-radius:18px;border:1px solid var(--line-dark);background:linear-gradient(160deg,#121720,#0b0e13);padding:22px;overflow:hidden;box-shadow:0 32px 64px -28px rgba(0,0,0,.75)}
+.bp-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line-dark);margin-bottom:16px}
+.bp-head span{font-family:var(--mono);font-size:.72rem;color:var(--ink-muted)}
+.bp-badge{padding:4px 9px;border-radius:6px;background:rgba(240,90,40,.14);color:var(--orange);font-family:var(--mono);font-size:.7rem;font-weight:600}
+.bp-svg{width:100%;height:auto;display:block}
+.bp-svg .draw{stroke-dasharray:600;stroke-dashoffset:600}
+.bp-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-dark)}
+.bp-foot div small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--ink-muted)}
+.bp-foot div strong{font-size:.86rem;font-weight:600}
+
+/* Interactive 3D Grid Explorer */
+.sec-dark{padding-block:clamp(68px,8vw,112px);border-bottom:1px solid var(--line-dark)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{font-family:var(--display);font-size:clamp(1.85rem,3.6vw,3rem);line-height:1.06;letter-spacing:-.02em;max-width:18ch}
+.sec-head p{color:var(--ink-muted);max-width:48ch;font-size:.98rem}
+
+.stage-shell{border:1px solid var(--line-dark);border-radius:20px;background:var(--bg2);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.stage-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-dark);background:rgba(255,255,255,.02)}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.st-tab{padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;color:var(--ink-muted);border:1px solid transparent;transition:all .2s}
+.st-tab:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.st-tab.on{background:var(--orange);color:#fff}
+.stage-ctrls{display:flex;gap:6px;align-items:center}
+.ctrl-btn{padding:6px 11px;border-radius:7px;border:1px solid var(--line-dark);font-family:var(--mono);font-size:.72rem;color:var(--ink-muted);transition:all .2s}
+.ctrl-btn:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.ctrl-btn.on{background:rgba(240,90,40,.18);border-color:var(--orange);color:#fff}
+
+.v3-stage{position:relative;height:clamp(380px,58vh,560px);background:#070a0f}
+#v3gl{width:100%;height:100%;display:block;cursor:grab}
+#v3gl:active{cursor:grabbing}
+.v3-telemetry{position:absolute;left:16px;bottom:16px;max-width:min(380px,calc(100% - 32px));background:rgba(9,11,14,.84);backdrop-filter:blur(12px);border:1px solid var(--line-dark);border-radius:14px;padding:16px 18px;pointer-events:none}
+.v3-telemetry .mono{color:var(--gold);font-size:.7rem}
+.v3-telemetry h3{font-family:var(--display);font-size:1.2rem;margin-top:4px}
+.v3-telemetry p{font-size:.86rem;color:var(--ink-muted);margin-top:6px}
+.v3-drag-hint{position:absolute;right:16px;bottom:16px;padding:6px 11px;border-radius:999px;background:rgba(9,11,14,.72);border:1px solid var(--line-dark);font-family:var(--mono);font-size:.68rem;color:var(--ink-muted);pointer-events:none}
+
+/* Stone Editorial Band (kin.studio light architectural contrast) */
+.sec-stone{background:var(--stone);color:var(--ink-dark);padding-block:clamp(68px,8vw,112px);border-bottom:1px solid var(--line-light)}
+.sec-stone .sec-head p{color:var(--ink-dark2)}
+.seg-tabs{display:inline-flex;padding:4px;border-radius:10px;background:var(--stone2);border:1px solid var(--line-light)}
+.seg-tabs button{padding:8px 16px;border-radius:7px;font-size:.86rem;font-weight:600;color:var(--ink-dark2);transition:all .2s}
+.seg-tabs button.on{background:#fff;color:var(--ink-dark);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.b-card{grid-column:span 4;background:#fff;border:1px solid var(--line-light);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:transform .25s,box-shadow .25s}
+.b-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(17,20,26,.22)}
+.b-card.wide{grid-column:span 6}
+.b-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;background:var(--stone);color:var(--ink-dark2);align-self:flex-start}
+.b-tag.el{background:#fff1ec;color:#b83b12}
+.b-tag.cv{background:#ecfdf3;color:#156936}
+.b-card h3{font-family:var(--display);font-size:1.3rem;letter-spacing:-.01em}
+.b-card p{font-size:.93rem;color:var(--ink-dark2)}
+.b-img{height:170px;border-radius:10px;overflow:hidden;background:var(--stone2)}
+.b-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.b-card:hover .b-img img{transform:scale(1.04)}
+
+/* Projects & Clients Table */
+.proj-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start}
+.proj-list{border-top:2px solid var(--ink-dark)}
+.proj-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line-light);transition:background .2s}
+.proj-row:hover{background:rgba(17,20,26,.03)}
+.proj-row strong{font-family:var(--display);font-size:1.05rem}
+.proj-row small{display:block;font-size:.82rem;color:var(--ink-dark2)}
+.badge{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.done{background:#ecfdf3;color:#156936;border:1px solid rgba(22,163,74,.25)}
+.badge.live{background:#fff1ec;color:#c2410c;border:1px solid rgba(240,90,40,.25)}
+
+/* Leadership, Vision & ISO Certifications */
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:stretch}
+.md-card{border:1px solid var(--line-dark);border-radius:18px;background:var(--bg2);overflow:hidden;display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px;align-items:center}
+.md-card img{width:180px;height:210px;object-fit:cover;object-position:top;border-radius:12px}
+.md-card h3{font-family:var(--display);font-size:1.45rem}
+.md-card .role{font-family:var(--mono);font-size:.74rem;color:var(--orange);margin:4px 0 12px}
+.md-card p{font-size:.92rem;color:var(--ink-muted)}
+.vm-stack{display:grid;gap:14px}
+.vm-box{border:1px solid var(--line-dark);border-radius:16px;background:var(--bg2);padding:20px 22px}
+.vm-box h4{font-family:var(--display);font-size:1.1rem;margin-bottom:6px;color:var(--gold)}
+.vm-box p{font-size:.9rem;color:var(--ink-muted)}
+
+.iso-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.iso-card{border:1px solid var(--line-dark);border-radius:16px;background:linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.01));padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.iso-card h3{font-family:var(--display);font-size:1.28rem}
+.iso-card p{font-size:.88rem;color:var(--ink-muted);margin-top:4px}
+.iso-meta{font-family:var(--mono);font-size:.72rem;color:var(--emerald);margin-top:8px}
+
+/* Gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal-item{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line-light);background:var(--stone2)}
+.gal-item.span2{grid-column:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.76));color:#fff;font-size:.82rem;opacity:0;transition:opacity .25s}
+.gal-item:hover span{opacity:1}
+
+/* Contact & Footer */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+.c-info{display:grid;gap:14px;margin-top:24px}
+.c-info div{padding:16px;border-radius:12px;border:1px solid var(--line-dark);background:var(--bg2)}
+.c-info small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--ink-muted);margin-bottom:4px}
+.c-form{border:1px solid var(--line-dark);border-radius:18px;background:var(--bg2);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.c-form .full{grid-column:1/-1}
+.c-form label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--ink-muted)}
+.c-form input,.c-form select,.c-form textarea{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line-dark);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem}
+.c-form textarea{min-height:96px;resize:vertical}
+footer{padding:36px 0;border-top:1px solid var(--line-dark);color:var(--ink-muted);font-size:.86rem}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* Dialogs (shadcn Command Palette + ISO Inspector + Lightbox) */
+dialog{border:0;background:transparent;padding:0;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(5,7,10,.78);backdrop-filter:blur(6px)}
+.dlg-box{width:min(560px,calc(100vw - 28px));margin:12vh auto;background:var(--bg2);border:1px solid var(--line-dark);border-radius:16px;color:var(--ink);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.cmd-input{width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line-dark);background:transparent;color:var(--ink);font:inherit;font-size:.98rem;outline:none}
+.cmd-list{max-height:320px;overflow-y:auto;padding:8px}
+.cmd-item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;text-align:left;font-size:.9rem;color:var(--ink-muted)}
+.cmd-item:hover,.cmd-item.sel{background:rgba(255,255,255,.07);color:var(--ink)}
+.cmd-item span{font-family:var(--mono);font-size:.7rem;color:var(--orange)}
+.iso-dlg{padding:26px}
+.iso-dlg h3{font-family:var(--display);font-size:1.5rem;margin-bottom:6px}
+.iso-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.88rem}
+.iso-table td{padding:9px 0;border-bottom:1px solid var(--line-dark)}
+.iso-table td:first-child{color:var(--ink-muted);width:42%}
+.lb-wrap{display:grid;place-items:center;height:100%;padding:24px}
+.lb-wrap img{max-width:min(1080px,92vw);max-height:78vh;border-radius:12px}
+.lb-cap{color:#fff;margin-top:10px;font-size:.92rem;text-align:center}
+.toast{position:fixed;right:20px;bottom:20px;z-index:90;background:var(--bg2);border:1px solid var(--emerald);color:#fff;padding:12px 18px;border-radius:10px;font-size:.88rem;box-shadow:0 16px 36px rgba(0,0,0,.5);transform:translateY(20px);opacity:0;pointer-events:none;transition:all .25s}
+.toast.show{transform:none;opacity:1}
+
+@media (max-width:980px){
+  .nav-links,.cmd-btn{display:none}
+  .menu-btn{display:inline-flex}
+  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:68px;background:var(--bg2);padding:16px var(--gut);border-bottom:1px solid var(--line-dark);align-items:stretch;gap:12px}
+  .hero-grid,.proj-grid,.about-grid,.iso-grid,.contact-grid{grid-template-columns:1fr}
+  .b-card,.b-card.wide{grid-column:span 12}
+  .md-card{grid-template-columns:1fr}
+  .md-card img{width:100%;height:240px}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .c-form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="scrollBar" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap row">
+    <a class="brand" href="#top">
+      <img src="images/logo-white.png" alt="TR Infra logo">
+      <div class="brand-txt">
+        <strong>TR INFRA</strong>
+        <span>ANANTHAPURAMU · EST. 2017</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#grid-3d">3D Grid</a></li>
+      <li><a href="#verticals">Verticals</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">Leadership &amp; ISO</a></li>
+      <li><a href="#gallery">Site Work</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="cmd-btn" id="openCmd" aria-label="Quick navigation">Search <kbd>Ctrl K</kbd></button>
+      <a class="btn btn-primary" href="#contact">Propose / Enquire</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill"><i></i><span>APSPDCL SPECIAL CLASS · ISO 14001 &amp; 45001</span></div>
+        <h1 class="hero-stagger">Infrastructure is the <span class="accent">bridge</span> to a brighter future.</h1>
+        <p class="hero-sub hero-stagger">Electrical and civil engineering contractors delivering power transmission lines, distribution networks, wind HT lines, USS yards, substations, and turbine foundations across Andhra Pradesh.</p>
+        <div class="hero-cta hero-stagger">
+          <a class="btn btn-primary" href="#grid-3d">Launch 3D Grid Explorer</a>
+          <a class="btn btn-outline" href="#projects">Track Record &amp; Clients</a>
+        </div>
+        <div class="hero-kpis hero-stagger">
+          <div class="kpi"><b data-roll="9">0</b><span>Years of Execution (Since 2017)</span></div>
+          <div class="kpi"><b data-roll="12">0</b><span>Major Utility &amp; Wind Engagements</span></div>
+          <div class="kpi"><b>2x ISO</b><span>14001:2015 &amp; 45001:2018 Certified</span></div>
+        </div>
+      </div>
+
+      <!-- Kinetic SVG Architectural Blueprint -->
+      <div class="bp-card" aria-label="Grid architecture schematic">
+        <div class="bp-head">
+          <span>GRID ARCHITECTURE // WIND TO VILLAGE</span>
+          <span class="bp-badge">LIVE SCHEMATIC</span>
+        </div>
+        <svg class="bp-svg" viewBox="0 0 520 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gWire" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f05a28"/>
+              <stop offset="50%" stop-color="#f5c400"/>
+              <stop offset="100%" stop-color="#16a34a"/>
+            </linearGradient>
+          </defs>
+          <path class="draw" d="M24 236 H496" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+          <!-- Wind turbine -->
+          <path class="draw" d="M68 236 V108 M68 108 L44 76 M68 108 L98 92 M68 108 L64 142" stroke="#f6f7f9" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Collector to USS -->
+          <path class="draw" d="M68 220 H148 V176 H196 V236" stroke="url(#gWire)" stroke-width="2.2"/>
+          <!-- Transmission tower -->
+          <path class="draw" d="M268 236 L284 74 L300 236 M262 122 H306 M258 158 H310 M274 186 L294 158 M294 186 L274 158" stroke="#f6f7f9" stroke-width="2" stroke-linejoin="round"/>
+          <!-- HV span -->
+          <path class="draw" d="M196 176 Q240 198 262 122 M306 122 Q348 195 384 176" stroke="url(#gWire)" stroke-width="2.2"/>
+          <!-- Step-down + Pole + Village Homes -->
+          <path class="draw" d="M384 236 V176 H416 V236 M416 186 Q442 204 468 190" stroke="url(#gWire)" stroke-width="2"/>
+          <path class="draw" d="M452 236 V202 L472 186 L492 202 V236 Z" stroke="#16a34a" stroke-width="2.2" fill="rgba(22,163,74,0.12)"/>
+          <circle cx="68" cy="108" r="4" fill="#f05a28"/>
+          <circle cx="284" cy="74" r="4" fill="#f5c400"/>
+          <circle cx="472" cy="186" r="4" fill="#16a34a"/>
+        </svg>
+        <div class="bp-foot">
+          <div><small>GENERATION</small><strong>Wind + USS Yards</strong></div>
+          <div><small>TRANSMISSION</small><strong>220 kV Steel Towers</strong></div>
+          <div><small>DISTRIBUTION</small><strong>APSPDCL Special Class</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 3D GRID EXPLORER -->
+  <section class="sec-dark" id="grid-3d">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono" style="color:var(--orange)">INTERACTIVE 3D DIORAMA</span>
+          <h2>End-to-end power delivery, built by one team</h2>
+        </div>
+        <p>Select any stage below to fly the 3D camera across the grid — from wind turbine unit transformers through substations and towers to every village home.</p>
+      </div>
+
+      <div class="stage-shell">
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="3D Grid Stages">
+            <button type="button" class="st-tab on" data-stage="0">1. Wind &amp; Collector</button>
+            <button type="button" class="st-tab" data-stage="1">2. Step-Up USS</button>
+            <button type="button" class="st-tab" data-stage="2">3. 220 kV Towers</button>
+            <button type="button" class="st-tab" data-stage="3">4. Step-Down Sub</button>
+            <button type="button" class="st-tab" data-stage="4">5. Distribution</button>
+            <button type="button" class="st-tab" data-stage="5">6. All Homes Lit</button>
+          </div>
+          <div class="stage-ctrls">
+            <button type="button" class="ctrl-btn on" data-v3time="auto">Auto</button>
+            <button type="button" class="ctrl-btn" data-v3time="day">Day</button>
+            <button type="button" class="ctrl-btn" data-v3time="night">Night</button>
+            <button type="button" class="ctrl-btn" id="v3LoadBtn">Load: Normal</button>
+          </div>
+        </div>
+        <div class="v3-stage" id="v3Stage">
+          <canvas id="v3gl" aria-label="Interactive 3D Power Grid Scene"></canvas>
+          <div class="v3-telemetry" id="v3Telemetry">
+            <div class="mono">STAGE 01 // 33 KV HT COLLECTOR</div>
+            <h3>Wind Turbines &amp; Pad-Mount Transformers</h3>
+            <p>Each wind turbine steps up voltage at its base unit transformer and feeds overhead HT collector lines into the grid.</p>
+          </div>
+          <div class="v3-drag-hint">Drag to orbit · Ctrl+Wheel to zoom</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICALS (STONE ARCHITECTURAL SECTION) -->
+  <section class="sec-stone" id="verticals">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono" style="color:var(--orange)">OUR VERTICALS</span>
+          <h2>Two disciplines, unified site execution</h2>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="Filter verticals">
+          <button type="button" class="on" data-vfilter="all">All Scope (7)</button>
+          <button type="button" data-vfilter="el">Electrical (4)</button>
+          <button type="button" data-vfilter="cv">Civil Works (3)</button>
+        </div>
+      </div>
+
+      <div class="bento" id="vBento">
+        <article class="b-card wide" data-vcat="el">
+          <span class="b-tag el">ELECTRICAL · 01</span>
+          <div class="b-img"><img src="images/tower-road.jpg" alt="Power transmission lines" loading="lazy"></div>
+          <h3>Power Transmission Lines</h3>
+          <p>High-voltage steel lattice towers, stringing, sagging, and earthing for bulk power corridors across open terrain.</p>
+        </article>
+        <article class="b-card wide" data-vcat="el">
+          <span class="b-tag el">ELECTRICAL · 02</span>
+          <div class="b-img"><img src="images/substation-main.jpg" alt="Substation yard" loading="lazy"></div>
+          <h3>Sub Stations &amp; Switchyards</h3>
+          <p>Complete EHV/HV substation yards, gantry structures, power transformers, busbars, and protective switching bays.</p>
+        </article>
+        <article class="b-card" data-vcat="el">
+          <span class="b-tag el">ELECTRICAL · 03</span>
+          <h3>Wind Power: HT Lines &amp; USS Yards</h3>
+          <p>Turnkey collector networks and Unit Sub-Stations connecting wind turbines directly to the regional grid.</p>
+        </article>
+        <article class="b-card" data-vcat="el">
+          <span class="b-tag el">ELECTRICAL · 04</span>
+          <h3>Distribution Lines (APSPDCL)</h3>
+          <p>Spun-concrete pole networks, DTR installations, and village feeders executed as an APSPDCL Special Class contractor.</p>
+        </article>
+        <article class="b-card" data-vcat="cv">
+          <span class="b-tag cv">CIVIL WORKS · 01</span>
+          <h3>Wind Turbine Foundations</h3>
+          <p>Deep excavation, reinforcement, and high-grade RCC foundation pours engineered for utility-scale wind turbines.</p>
+        </article>
+        <article class="b-card" data-vcat="cv">
+          <span class="b-tag cv">CIVIL WORKS · 02</span>
+          <h3>Earth Works &amp; Roads</h3>
+          <p>Site grading, access roads, cable trenching, and yard preparation across challenging soil conditions.</p>
+        </article>
+        <article class="b-card" data-vcat="cv">
+          <span class="b-tag cv">CIVIL WORKS · 03</span>
+          <h3>Structural Works</h3>
+          <p>Tower leg footings, transformer plinths, control rooms, residential, and commercial civil structures.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS & CLIENTS -->
+  <section class="sec-stone" id="projects" style="padding-top:0">
+    <div class="wrap proj-grid">
+      <div>
+        <span class="mono" style="color:var(--orange)">CLIENT PORTFOLIO</span>
+        <h2 style="font-family:var(--display);font-size:clamp(1.85rem,3.4vw,2.8rem);line-height:1.08;margin-top:8px">Trusted by India’s leading renewable &amp; utility names</h2>
+        <p style="color:var(--ink-dark2);margin-top:14px">Every project embodies TR Infra’s commitment to safety, timely execution, and lasting community value.</p>
+        <div class="seg-tabs" style="margin-top:24px" role="tablist">
+          <button type="button" class="on" data-ptab="done">Completed (7)</button>
+          <button type="button" data-ptab="live">Ongoing (5)</button>
+        </div>
+      </div>
+      <div class="proj-list" id="projList"></div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP, VISION & ISO -->
+  <section class="sec-dark" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono" style="color:var(--orange)">LEADERSHIP &amp; GOVERNANCE</span>
+          <h2>Built on field discipline since 2017</h2>
+        </div>
+        <p>Founded in Ananthapuramu, Andhra Pradesh with an unwavering focus on safety, reliability, and engineering quality.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="md-card">
+          <img src="images/md.jpg" alt="T. Ranganayakulu, Managing Director of TR Infra" loading="lazy">
+          <div>
+            <h3>T. Ranganayakulu</h3>
+            <div class="role">FOUNDER &amp; MANAGING DIRECTOR</div>
+            <p>Founded TR Infra in 2017 in Anantapur to pursue excellence in civil and electrical infrastructure, backed by a dedicated workforce and long-standing supplier and client partnerships.</p>
+          </div>
+        </article>
+        <div class="vm-stack">
+          <div class="vm-box">
+            <h4>Our Vision</h4>
+            <p>To set the benchmark for excellence in civil engineering and construction through high-quality projects that emphasize innovation, sustainability, and safety.</p>
+          </div>
+          <div class="vm-box">
+            <h4>Our Mission &amp; Safety Policy</h4>
+            <p>Deliver top-tier infrastructure solutions that exceed client expectations while maintaining stringent health &amp; safety training and zero-compromise site vigilance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="iso-grid">
+        <div class="iso-card">
+          <div>
+            <span class="mono" style="color:var(--gold)">ENVIRONMENTAL MANAGEMENT</span>
+            <h3>ISO 14001:2015</h3>
+            <p>DBS Certifications Pvt. Ltd. · UAF / IAF Accredited</p>
+            <div class="iso-meta">CERT NO: E-205024080222 · VALID THRU AUG 2027</div>
+          </div>
+          <button type="button" class="btn btn-outline" data-iso="14001">Inspect Cert</button>
+        </div>
+        <div class="iso-card">
+          <div>
+            <span class="mono" style="color:var(--gold)">OCCUPATIONAL HEALTH &amp; SAFETY</span>
+            <h3>ISO 45001:2018</h3>
+            <p>DBS Certifications Pvt. Ltd. · UAF / IAF Accredited</p>
+            <div class="iso-meta">CERT NO: HS-205024080223 · VALID THRU AUG 2027</div>
+          </div>
+          <button type="button" class="btn btn-outline" data-iso="45001">Inspect Cert</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec-stone" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono" style="color:var(--orange)">FIELD PHOTOGRAPHY</span>
+          <h2>Site work across Andhra Pradesh</h2>
+        </div>
+        <p>Click any photograph to enlarge.</p>
+      </div>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec-dark" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="mono" style="color:var(--orange)">START A CONVERSATION</span>
+        <h2 style="font-family:var(--display);font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.06;margin-top:8px">Discuss a transmission, substation, or wind project</h2>
+        <div class="c-info">
+          <div><small>REGISTERED OFFICE</small><strong>#3-91, Venkatadripalli Village, Seerpi Post, Beluguppa Mandal, Ananthapuramu 515 761, AP</strong></div>
+          <div><small>DIRECT PHONE</small><a href="tel:+919963344669"><strong>+91 99633 44669</strong></a></div>
+          <div><small>EMAIL &amp; WEB</small><a href="mailto:trinfra99@gmail.com"><strong>trinfra99@gmail.com</strong></a> · www.trinfra.in</div>
+        </div>
+      </div>
+      <form class="c-form" id="cForm">
+        <div><label for="fn">Your Name *</label><input id="fn" name="name" required placeholder="Full name"></div>
+        <div><label for="fp">Phone *</label><input id="fp" name="phone" required placeholder="+91 ..."></div>
+        <div><label for="fc">Company</label><input id="fc" name="company" placeholder="Organization"></div>
+        <div><label for="fs">Vertical</label>
+          <select id="fs" name="service">
+            <option>Power Transmission Lines</option>
+            <option>Distribution Lines (APSPDCL)</option>
+            <option>Wind Power: HT Lines &amp; USS Yards</option>
+            <option>Sub Stations</option>
+            <option>Civil &amp; Wind Turbine Foundations</option>
+          </select>
+        </div>
+        <div class="full"><label for="fm">Project Scope / Details</label><textarea id="fm" name="msg" placeholder="Location, voltage class, or tender details..."></textarea></div>
+        <div class="full"><button type="submit" class="btn btn-primary" style="width:100%">Send Enquiry</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>&copy; <span id="yr"></span> M/s TR Infra. All rights reserved.</span>
+    <span class="mono">V3 INTERACTIVE PROPOSAL PROTOTYPE</span>
+  </div>
+</footer>
+
+<!-- Command Palette Dialog -->
+<dialog id="cmdDlg" aria-label="Quick navigation">
+  <div class="dlg-box">
+    <input class="cmd-input" id="cmdInput" placeholder="Jump to section, 3D stage, or ISO cert...">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</dialog>
+
+<!-- ISO Inspector Dialog -->
+<dialog id="isoDlg" aria-label="ISO Certificate Details">
+  <div class="dlg-box iso-dlg" id="isoDlgBody"></div>
+</dialog>
+
+<!-- Lightbox Dialog -->
+<dialog id="lbDlg" aria-label="Photo preview">
+  <div class="lb-wrap" id="lbWrap">
+    <img id="lbImg" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Load-tolerant scripts: local Three.js engine first, optional CDN anime/motion with graceful fallback -->
+<script src="story.js"></script>
+<script src="v3-scene.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  // Scroll progress bar
+  const bar = $('#scrollBar');
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  }, { passive: true });
+
+  // Mobile nav
+  const nav = $('#nav');
+  $('#menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // 3D Stage Controls & Telemetry
+  const telemetry = [
+    ['STAGE 01 // 33 KV HT COLLECTOR', 'Wind Turbines & Pad-Mount Transformers', 'Each wind turbine steps up voltage at its base unit transformer and feeds overhead HT collector lines into the grid.'],
+    ['STAGE 02 // 33 KV / 220 KV USS YARD', 'Step-Up Substation', 'Power transformers, cooling fin banks, and steel gantries elevate voltage for long-distance bulk transmission.'],
+    ['STAGE 03 // 220 KV DOUBLE CIRCUIT', 'Steel Lattice Transmission Towers', 'Galvanized lattice towers on engineered concrete footings carry high-voltage conductors across miles of terrain.'],
+    ['STAGE 04 // 220 KV / 33 KV / 11 KV', 'Receiving Step-Down Substation', 'Bulk transmission voltage is stepped down safely at the receiving switchyard for regional distribution.'],
+    ['STAGE 05 // 11 KV / 415 V FEEDER', 'Spun-Concrete Poles & DTR', 'APSPDCL Special Class distribution lines with pole-mounted distribution transformers and village street lighting.'],
+    ['STAGE 06 // 415 V / 230 V LT DROP', 'All Village Homes Illuminated', 'Overhead service drops connect from distribution poles to rooftop masts on every home in the village.']
+  ];
+  const telEl = $('#v3Telemetry');
+  $$('.st-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = +btn.dataset.stage;
+      $$('.st-tab').forEach(b => b.classList.toggle('on', b === btn));
+      if (window.__v3Scene) window.__v3Scene.setStage(idx);
+      const [k, h, p] = telemetry[idx];
+      telEl.innerHTML = `<div class="mono">${k}</div><h3>${h}</h3><p>${p}</p>`;
+    });
+  });
+  $$('[data-v3time]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('[data-v3time]').forEach(b => b.classList.toggle('on', b === btn));
+      if (window.__v3Scene) window.__v3Scene.setTime(btn.dataset.v3time);
+    });
+  });
+  let peak = false;
+  $('#v3LoadBtn').addEventListener('click', e => {
+    peak = !peak;
+    e.target.classList.toggle('on', peak);
+    e.target.textContent = peak ? 'Load: Peak' : 'Load: Normal';
+    if (window.__v3Scene) window.__v3Scene.setLoad(peak);
+  });
+
+  // Verticals filter
+  $$('[data-vfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.vfilter;
+      $$('[data-vfilter]').forEach(b => b.classList.toggle('on', b === btn));
+      $$('#vBento .b-card').forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.vcat === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Projects list (from TR.pdf Pages 8-9)
+  const PROJ = {
+    done: [
+      ['APSPDCL', 'Special Class Contractor (Andhra Pradesh)'],
+      ['M/s Suzlon Gujarat Wind Park Limited', 'Wind HT Lines & Civil Infrastructure'],
+      ['M/s Axis Wind Farms Private Limited', 'Wind Farm Electrical & Foundations'],
+      ['Greenko Group', 'Renewable Grid & Substation Works'],
+      ['M/s Suzlon Energy Limited', 'WTG Foundations & HT Collector Lines'],
+      ['M/s Suzlon Global Services Limited', 'Grid & Maintenance Infrastructure'],
+      ['M/s Ecoren Energy', 'Wind Power Electrical & Civil Works']
+    ],
+    live: [
+      ['APSPDCL', 'Special Class Contractor (Andhra Pradesh)'],
+      ['M/s Suzlon Global Services Limited', 'Ongoing Grid & Yard Works'],
+      ['M/s Suzlon Energy Limited', 'Ongoing Wind Infrastructure'],
+      ['M/s Everrenew Energy Private Limited', 'Renewable Energy Execution'],
+      ['M/s Waaree Renewable Tech Limited', 'Solar / Renewable Grid Works']
+    ]
+  };
+  const projList = $('#projList');
+  function renderProj(k) {
+    projList.innerHTML = PROJ[k].map(([n, d]) =>
+      `<div class="proj-row"><div><strong>${n}</strong><small>${d}</small></div><span class="badge ${k}">${k === 'done' ? 'Completed' : 'Ongoing'}</span></div>`
+    ).join('');
+  }
+  renderProj('done');
+  $$('[data-ptab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('[data-ptab]').forEach(b => b.classList.toggle('on', b === btn));
+      renderProj(btn.dataset.ptab);
+    });
+  });
+
+  // ISO Inspector Modal (exact data from TR.pdf Pages 14-15)
+  const ISO = {
+    14001: {
+      title: 'ISO 14001:2015',
+      sub: 'Environmental Management System',
+      cert: 'E-205024080222',
+      date: '2nd August 2024',
+      exp: '1st August 2027',
+      body: 'DBS Certifications Pvt. Ltd. (UAF & IAF Accredited)',
+      scope: 'Construction and contract works of roads, windmills, cable works, electrical works, residential, commercial buildings and apartment development activities.'
+    },
+    45001: {
+      title: 'ISO 45001:2018',
+      sub: 'Occupational Health & Safety Management System',
+      cert: 'HS-205024080223',
+      date: '2nd August 2024',
+      exp: '1st August 2027',
+      body: 'DBS Certifications Pvt. Ltd. (UAF & IAF Accredited)',
+      scope: 'Construction and contract works of roads, windmills, cable works, electrical works, residential, commercial buildings and apartment development activities.'
+    }
+  };
+  const isoDlg = $('#isoDlg');
+  $$('[data-iso]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = ISO[btn.dataset.iso];
+      $('#isoDlgBody').innerHTML = `
+        <span class="mono" style="color:var(--emerald)">VERIFIED CERTIFICATION</span>
+        <h3>${d.title}</h3>
+        <p style="color:var(--ink-muted);font-size:.9rem">${d.sub}</p>
+        <table class="iso-table">
+          <tr><td>Organization</td><td><strong>M/S TR INFRA</strong></td></tr>
+          <tr><td>Certificate No.</td><td><span class="mono">${d.cert}</span></td></tr>
+          <tr><td>Certified Date</td><td>${d.date}</td></tr>
+          <tr><td>Expiry Date</td><td>${d.exp}</td></tr>
+          <tr><td>Certifying Body</td><td>${d.body}</td></tr>
+          <tr><td>Scope</td><td>${d.scope}</td></tr>
+        </table>
+        <button type="button" class="btn btn-primary" style="margin-top:18px;width:100%" id="closeIso">Close</button>
+      `;
+      $('#closeIso').onclick = () => isoDlg.close();
+      isoDlg.showModal();
+    });
+  });
+  isoDlg.addEventListener('click', e => { if (e.target === isoDlg) isoDlg.close(); });
+
+  // Gallery + Lightbox
+  const GAL = [
+    ['substation-main', 'Substation yard with power transformer & gantries', true],
+    ['lineman-a', 'Lineman working at height on pole structure', false],
+    ['pole-line', 'Distribution line in Ananthapuramu district', false],
+    ['crew', 'Site team start-of-shift safety briefing', true],
+    ['insulators', 'Substation bus insulators and tubular bus', false],
+    ['switchyard', 'Outdoor switchyard and transformer bay', false],
+    ['substation-wide', 'Substation with wind turbines on horizon', false],
+    ['line-corridor', 'Transmission corridor across open farmland', false]
+  ];
+  const galGrid = $('#galGrid');
+  const lbDlg = $('#lbDlg');
+  GAL.forEach(([img, cap, span2]) => {
+    const b = document.createElement('button');
+    b.className = 'gal-item' + (span2 ? ' span2' : '');
+    b.innerHTML = `<img src="images/${img}.jpg" alt="${cap}" loading="lazy"><span>${cap}</span>`;
+    b.onclick = () => {
+      $('#lbImg').src = `images/${img}.jpg`;
+      $('#lbCap').textContent = cap;
+      lbDlg.showModal();
+    };
+    galGrid.appendChild(b);
+  });
+  lbDlg.addEventListener('click', e => { if (e.target === lbDlg || e.target === $('#lbWrap')) lbDlg.close(); });
+
+  // Command Palette (Ctrl+K)
+  const cmdItems = [
+    ['Launch 3D Grid Explorer', '#grid-3d', '3D'],
+    ['Stage 1: Wind & Collector', () => $('.st-tab[data-stage="0"]').click(), '3D STAGE'],
+    ['Stage 3: 220 kV Towers', () => $('.st-tab[data-stage="2"]').click(), '3D STAGE'],
+    ['Stage 6: Village Homes Lit', () => $('.st-tab[data-stage="5"]').click(), '3D STAGE'],
+    ['Electrical & Civil Verticals', '#verticals', 'SCOPE'],
+    ['Completed & Ongoing Projects', '#projects', 'CLIENTS'],
+    ['Leadership & ISO Certificates', '#about', 'GOVERNANCE'],
+    ['Start Project Enquiry', '#contact', 'CONTACT']
+  ];
+  const cmdDlg = $('#cmdDlg');
+  const cmdList = $('#cmdList');
+  const cmdInput = $('#cmdInput');
+  function renderCmd(q = '') {
+    const f = q.toLowerCase();
+    cmdList.innerHTML = '';
+    cmdItems.filter(([t]) => t.toLowerCase().includes(f)).forEach(([t, act, tag]) => {
+      const b = document.createElement('button');
+      b.className = 'cmd-item';
+      b.innerHTML = `${t}<span>${tag}</span>`;
+      b.onclick = () => {
+        cmdDlg.close();
+        if (typeof act === 'string') location.hash = act;
+        else { location.hash = '#grid-3d'; act(); }
+      };
+      cmdList.appendChild(b);
+    });
+  }
+  $('#openCmd').onclick = () => { renderCmd(); cmdDlg.showModal(); cmdInput.focus(); };
+  cmdInput.oninput = () => renderCmd(cmdInput.value);
+  cmdDlg.addEventListener('click', e => { if (e.target === cmdDlg) cmdDlg.close(); });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdDlg.open) cmdDlg.close();
+      else { renderCmd(); cmdDlg.showModal(); cmdInput.focus(); }
+    }
+  });
+
+  // Form + Toast
+  const toast = $('#toast');
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3600);
+  }
+  $('#cForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const body = `Name: ${d.name}\nPhone: ${d.phone}\nCompany: ${d.company}\nVertical: ${d.service}\n\n${d.msg}`;
+    location.href = `mailto:trinfra99@gmail.com?subject=${encodeURIComponent('TR Infra Project Enquiry: ' + d.service)}&body=${encodeURIComponent(body)}`;
+    showToast('Opening email client with your enquiry details.');
+  });
+
+  // Load-tolerant anime.js enhancements (runs if CDN loaded, otherwise gracefully skipped)
+  addEventListener('load', () => {
+    if (typeof window.anime === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.anime({
+        targets: '.hero-stagger',
+        translateY: [18, 0],
+        opacity: [0, 1],
+        duration: 750,
+        delay: window.anime.stagger(90),
+        easing: 'easeOutCubic'
+      });
+      window.anime({
+        targets: '.bp-svg .draw',
+        strokeDashoffset: [window.anime.setDashoffset, 0],
+        duration: 1500,
+        delay: window.anime.stagger(120),
+        easing: 'easeInOutQuad'
+      });
+      $$('[data-roll]').forEach(el => {
+        const end = +el.dataset.roll;
+        const obj = { v: 0 };
+        window.anime({
+          targets: obj,
+          v: end,
+          round: 1,
+          duration: 1200,
+          easing: 'easeOutExpo',
+          update: () => { el.textContent = obj.v + (end === 9 ? '+' : ''); }
+        });
+      });
+    } else {
+      $$('.bp-svg .draw').forEach(p => { p.style.strokeDashoffset = 0; });
+      $$('[data-roll]').forEach(el => { el.textContent = el.dataset.roll + (+el.dataset.roll === 9 ? '+' : ''); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
