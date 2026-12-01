@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TR Infra — Website Remodelling Proposals (V1 · V2 · V3)</title>
-<meta name="description" content="Interactive website remodelling proposals for M/s TR Infra — V1 Classic Corporate, V2 3D Scrollytelling Grid, and V3 Architectural 3D Command.">
+<title>TR Infra — Website Remodelling Proposals (V1 · V2 · V3 · V4)</title>
+<meta name="description" content="Interactive website remodelling proposals for M/s TR Infra — V1 Classic Corporate, V2 3D Scrollytelling Grid, V3 Architectural 3D Command, and V4 HDR 3D Grid Experience.">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ body{font-family:var(--sans);background:radial-gradient(ellipse 70% 50% at 80% 1
 .hero h1{font-family:var(--display);font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.05;max-width:20ch}
 .hero h1 span{color:var(--orange)}
 .hero p{color:var(--muted);max-width:58ch;margin-top:14px;font-size:1.02rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:var(--orange)}
 .thumb{position:relative;height:200px;overflow:hidden;background:#0a2617}
@@ -43,7 +43,7 @@ body{font-family:var(--sans);background:radial-gradient(ellipse 70% 50% at 80% 1
 .btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:12px 18px;border-radius:10px;background:var(--orange);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
 .btn:hover{background:#df4d1b}
 .note{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--muted)}
-@media (max-width:960px){.grid{grid-template-columns:1fr}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -53,11 +53,11 @@ body{font-family:var(--sans);background:radial-gradient(ellipse 70% 50% at 80% 1
       <img src="images/logo-white.png" alt="TR Infra">
       <div><strong>TR INFRA</strong><span>WEBSITE REMODELLING PROPOSAL</span></div>
     </div>
-    <span class="badge">3 LIVE PROTOTYPES READY</span>
+    <span class="badge">4 LIVE PROTOTYPES READY</span>
   </header>
 
   <section class="hero">
-    <h1>Three tailored digital experiences for <span>TR Infra</span>.</h1>
+    <h1>Four tailored digital experiences for <span>TR Infra</span>.</h1>
     <p>Select any prototype below to preview the live interactive build — showcasing TR Infra’s electrical &amp; civil capabilities, APSPDCL Special Class credentials, ISO 14001 &amp; 45001 certifications, and project portfolio.</p>
   </section>
 
@@ -112,11 +112,28 @@ body{font-family:var(--sans);background:radial-gradient(ellipse 70% 50% at 80% 1
       </div>
       <div class="foot"><a class="btn" href="index-v3.html">Open V3 Prototype ↗</a></div>
     </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="images/crew.jpg" alt="V4 HDR 3D Grid Experience">
+        <span class="tag">PROPOSAL 04 // V4</span>
+      </div>
+      <div class="body">
+        <h2>HDR 3D Grid &amp; Site Showcase</h2>
+        <p>Next-gen Three.js 3D scrollytelling with HDR sky lighting, interactive component hotspots, lite-mode toggle, and animated build-reveal stages.</p>
+        <ul>
+          <li>HDR environment lighting &amp; sky dome</li>
+          <li>Interactive 3D hotspots &amp; drag-to-orbit</li>
+          <li>Lite mode &amp; skip-3D accessibility</li>
+        </ul>
+      </div>
+      <div class="foot"><a class="btn" href="index-v4.html">Open V4 Prototype ↗</a></div>
+    </article>
   </section>
 
   <footer class="note">
     <span>Prepared for M/s TR Infra · Ananthapuramu, Andhra Pradesh</span>
-    <span>V1 · V2 · V3 Live Showcase</span>
+    <span>V1 · V2 · V3 · V4 Live Showcase</span>
   </footer>
 </div>
 </body>
